@@ -17,7 +17,7 @@ export default async function PastorSedePage({ params }: PageProps) {
   const grupos = await getGruposDaSede(slug, mes);
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       <PastorGruposPanel sede={sede} grupos={grupos} />
     </div>
   );

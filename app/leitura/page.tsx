@@ -24,9 +24,9 @@ export default async function LeituraPage() {
 
   if (!plano) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-background px-5">
+      <main className="flex min-h-screen items-center justify-center bg-background px-4 py-8 sm:px-5">
         <div className="max-w-md space-y-4 text-center">
-          <h1 className="font-serif text-2xl font-semibold">Plano não disponível</h1>
+          <h1 className="font-serif text-xl font-semibold sm:text-2xl">Plano não disponível</h1>
           <p className="text-muted-foreground">
             Ainda não há leitura configurada para o seu grupo neste mês. Entre em
             contato com o pastor.

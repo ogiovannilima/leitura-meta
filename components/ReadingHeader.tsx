@@ -23,17 +23,17 @@ export function ReadingHeader({
   userName,
 }: ReadingHeaderProps) {
   return (
-    <header className="space-y-8">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+    <header className="space-y-6 sm:space-y-8">
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <LogoMark />
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <span className="hidden font-mono text-xs uppercase tracking-[0.2em] text-primary sm:inline">
             Leitura bíblica
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {userName && (
-            <span className="hidden text-sm text-muted-foreground sm:inline">{userName}</span>
+            <span className="hidden text-sm text-muted-foreground md:inline">{userName}</span>
           )}
           <ThemeToggle />
           <form action={logoutAction}>
@@ -44,8 +44,8 @@ export function ReadingHeader({
         </div>
       </div>
 
-      <div>
-        <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+      <div className="min-w-0">
+        <h1 className="break-words font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
           {plano.titulo}
         </h1>
       </div>

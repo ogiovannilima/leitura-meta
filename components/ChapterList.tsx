@@ -42,7 +42,7 @@ export function ChapterList({
             type="button"
             onClick={() => onSelect(cap)}
             className={cn(
-              "inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-all duration-200",
+              "inline-flex max-w-full cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-all duration-200",
               "hover:border-primary/40 hover:shadow-[var(--shadow)]",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isActive
@@ -52,7 +52,7 @@ export function ChapterList({
             )}
           >
             <StatusIcon status={status} />
-            <span className="font-medium">{cap.nome}</span>
+            <span className="truncate font-medium">{cap.nome}</span>
             <span className="font-mono text-xs text-muted-foreground">{cap.capitulo}</span>
           </button>
         );

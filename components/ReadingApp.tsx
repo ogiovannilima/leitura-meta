@@ -49,7 +49,7 @@ export function ReadingApp({ plano, userId, userName }: ReadingAppProps) {
   const completedChapters = hydrated ? completed : 0;
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-10 px-5 py-10 sm:px-8 sm:py-14">
+    <div className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-5 sm:py-10 md:px-8 md:py-14">
       <ReadingHeader
         plano={plano}
         percent={percent}

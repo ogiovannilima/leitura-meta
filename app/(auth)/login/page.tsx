@@ -19,7 +19,7 @@ function LoginForm() {
   return (
     <Card className="border-border shadow-[var(--shadow-elevated)]">
       <CardHeader>
-        <CardTitle className="font-serif text-2xl">Entrar</CardTitle>
+        <CardTitle className="font-serif text-xl sm:text-2xl">Entrar</CardTitle>
       </CardHeader>
       <CardContent>
         <form action={formAction} className="space-y-4">

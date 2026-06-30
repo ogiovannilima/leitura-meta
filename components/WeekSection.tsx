@@ -49,12 +49,12 @@ export function WeekSection({
             type="button"
             className="w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
-            <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
-              <div className="space-y-1">
+            <CardHeader className="flex flex-row items-center justify-between gap-3 pb-4 sm:gap-4">
+              <div className="min-w-0 space-y-1">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   Semana {semana.numero}
                 </p>
-                <CardTitle className="text-xl sm:text-2xl">{titulo}</CardTitle>
+                <CardTitle className="break-words text-lg sm:text-xl md:text-2xl">{titulo}</CardTitle>
               </div>
               <ChevronDown
                 className={cn(

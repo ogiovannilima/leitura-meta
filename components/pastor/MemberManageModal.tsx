@@ -104,10 +104,10 @@ export function MemberManageModal({ membro, mes }: MemberManageModalProps) {
         )}
         onClose={() => setOpen(false)}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-          <div className="space-y-1">
+        <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-4 sm:gap-4 sm:px-5">
+          <div className="min-w-0 space-y-1">
             <h2 className="font-serif text-xl font-semibold">Ajustar usuário</h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="break-words text-sm text-muted-foreground">
               {membro.nome} · altere sede, grupo ou status da conta
             </p>
           </div>
@@ -122,7 +122,7 @@ export function MemberManageModal({ membro, mes }: MemberManageModalProps) {
           </Button>
         </div>
 
-        <div className="space-y-6 px-5 py-5">
+        <div className="space-y-6 px-4 py-5 sm:px-5">
           <div className="flex items-center gap-2">
             <span
               className={cn(

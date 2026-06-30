@@ -82,7 +82,7 @@ export function PastorGruposPanel({ sede, grupos }: PastorGruposPanelProps) {
             <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
               Sede
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight">{sede.nome}</h1>
+            <h1 className="break-words font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{sede.nome}</h1>
           </div>
           <Button type="button" onClick={() => setModal({ mode: "create" })}>
             <Plus className="h-4 w-4" />
@@ -125,8 +125,8 @@ export function PastorGruposPanel({ sede, grupos }: PastorGruposPanelProps) {
         )}
         onClose={() => setModal(null)}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-          <div className="space-y-1">
+        <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-4 sm:gap-4 sm:px-5">
+          <div className="min-w-0 space-y-1">
             <h2 className="font-serif text-xl font-semibold">
               {isEdit ? "Editar grupo" : "Incluir grupo"}
             </h2>
@@ -145,7 +145,7 @@ export function PastorGruposPanel({ sede, grupos }: PastorGruposPanelProps) {
           </Button>
         </div>
 
-        <div className="space-y-4 px-5 py-5">
+        <div className="space-y-4 px-4 py-5 sm:px-5">
           {isEdit ? (
             <>
               <form action={updateAction} className="space-y-4">

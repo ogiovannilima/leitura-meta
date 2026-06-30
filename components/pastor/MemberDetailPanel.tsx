@@ -29,9 +29,9 @@ export function MemberDetailPanel({ membro, plano, progress }: MemberDetailPanel
 
   return (
     <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="font-serif text-3xl font-semibold">{membro.nome}</h1>
-        <p className="font-mono text-sm text-muted-foreground">
+      <div className="min-w-0 space-y-2">
+        <h1 className="break-words font-serif text-2xl font-semibold sm:text-3xl">{membro.nome}</h1>
+        <p className="break-all font-mono text-sm text-muted-foreground">
           @{membro.username} · {formatLastActivity(membro.updated_at)}
         </p>
       </div>
@@ -58,7 +58,7 @@ export function MemberDetailPanel({ membro, plano, progress }: MemberDetailPanel
                   <p className="font-mono text-xs text-muted-foreground">
                     Semana {semana.numero}
                   </p>
-                  <CardTitle className="text-lg">{titulo}</CardTitle>
+                  <CardTitle className="break-words text-base sm:text-lg">{titulo}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="font-mono text-2xl font-medium text-primary">{weekPercent}%</p>
@@ -78,7 +78,7 @@ export function MemberDetailPanel({ membro, plano, progress }: MemberDetailPanel
             {partials.map((cap) => (
               <li
                 key={`${cap.abbrev}-${cap.capitulo}`}
-                className="rounded-lg border border-border bg-elevated px-4 py-3 text-sm"
+                className="break-words rounded-lg border border-border bg-elevated px-4 py-3 text-sm"
               >
                 {cap.nome} {cap.capitulo} — {cap.readVerses}/{cap.totalVerses} versículos
               </li>

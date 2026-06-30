@@ -1,4 +1,4 @@
-export function LogoMark({ className = "h-16 w-16" }: { className?: string }) {
+export function LogoMark({ className = "h-10 w-10 sm:h-12 sm:w-12" }: { className?: string }) {
   return (
     <span
       className={`inline-block shrink-0 bg-primary ${className}`}

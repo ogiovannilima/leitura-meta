@@ -23,7 +23,7 @@ export function PlanoLeituraPanel({ plano, mes }: PlanoLeituraPanelProps) {
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
           Plano de leitura · {mes}
         </p>
-        <h2 className="font-serif text-2xl font-semibold tracking-tight">{plano.titulo}</h2>
+        <h2 className="break-words font-serif text-xl font-semibold tracking-tight sm:text-2xl">{plano.titulo}</h2>
       </div>
 
       <div className="space-y-3">
@@ -54,12 +54,12 @@ function WeekReadOnly({
             type="button"
             className="w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
-            <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
-              <div className="space-y-1">
+            <CardHeader className="flex flex-row items-center justify-between gap-3 pb-4 sm:gap-4">
+              <div className="min-w-0 space-y-1">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   Semana {semana.numero}
                 </p>
-                <CardTitle className="text-lg sm:text-xl">{titulo}</CardTitle>
+                <CardTitle className="break-words text-base sm:text-lg md:text-xl">{titulo}</CardTitle>
               </div>
               <ChevronDown
                 className={cn(

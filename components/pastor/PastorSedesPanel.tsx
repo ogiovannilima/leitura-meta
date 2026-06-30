@@ -69,7 +69,7 @@ export function PastorSedesPanel({ sedes }: PastorSedesPanelProps) {
     <>
       <div className="space-y-4">
         <div className="space-y-2">
-          <h1 className="font-serif text-4xl font-semibold tracking-tight">Sedes</h1>
+          <h1 className="break-words font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Sedes</h1>
           <p className="text-muted-foreground">
             Selecione uma sede para ver os grupos e o progresso dos membros.
           </p>
@@ -108,8 +108,8 @@ export function PastorSedesPanel({ sedes }: PastorSedesPanelProps) {
         )}
         onClose={() => setModal(null)}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-          <div className="space-y-1">
+        <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-4 sm:gap-4 sm:px-5">
+          <div className="min-w-0 space-y-1">
             <h2 className="font-serif text-xl font-semibold">
               {isEdit ? "Editar sede" : "Incluir sede"}
             </h2>
@@ -128,7 +128,7 @@ export function PastorSedesPanel({ sedes }: PastorSedesPanelProps) {
           </Button>
         </div>
 
-        <div className="space-y-4 px-5 py-5">
+        <div className="space-y-4 px-4 py-5 sm:px-5">
           {isEdit ? (
             <>
               <form action={updateAction} className="space-y-4">

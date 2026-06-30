@@ -23,7 +23,7 @@ export default async function PastorMembroPage({ params, searchParams }: PagePro
   if (!profile) notFound();
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       <Link
         href={`/pastor/sede/${slug}/grupo/${grupoSlug}?mes=${mes}`}
         className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"

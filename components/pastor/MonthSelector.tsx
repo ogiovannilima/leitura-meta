@@ -20,7 +20,7 @@ export function MonthSelector({ defaultMes, meses }: MonthSelectorProps) {
         params.set("mes", e.target.value);
         router.push(`?${params.toString()}`);
       }}
-      className="rounded-lg border border-border bg-elevated px-3 py-2 text-sm capitalize outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+      className="w-full max-w-full rounded-lg border border-border bg-elevated px-3 py-2 capitalize outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:w-auto"
     >
       {meses.map((mes) => (
         <option key={mes.value} value={mes.value}>

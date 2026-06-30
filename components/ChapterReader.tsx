@@ -69,19 +69,19 @@ function ChapterReaderContent({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.25 }}
-      className="rounded-xl border border-border bg-elevated p-5 shadow-[var(--shadow-elevated)] sm:p-6"
+      className="rounded-xl border border-border bg-elevated p-4 shadow-[var(--shadow-elevated)] sm:p-5 md:p-6"
     >
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <div>
+      <div className="mb-6 flex min-w-0 items-start justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
             NVI
           </p>
-          <h2 className="font-serif text-2xl font-semibold tracking-tight">
+          <h2 className="break-words font-serif text-xl font-semibold tracking-tight sm:text-2xl">
             {capitulo.nome} {capitulo.capitulo}
           </h2>
         </div>
         {!loading && !error && data && (
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
+          <label className="flex shrink-0 cursor-pointer items-center gap-2 text-sm text-muted-foreground">
             <Checkbox
               checked={allChecked}
               onCheckedChange={() => {
@@ -139,7 +139,7 @@ function ChapterReaderContent({
             return (
               <label
                 key={verse.number}
-                className="group flex cursor-pointer gap-3 rounded-lg p-2 transition-colors duration-150 hover:bg-secondary/60"
+                className="group flex min-w-0 cursor-pointer gap-3 rounded-lg p-2 transition-colors duration-150 hover:bg-secondary/60"
               >
                 <Checkbox
                   checked={checked}
@@ -154,9 +154,9 @@ function ChapterReaderContent({
                     onProgressChange(next);
                   }}
                   aria-label={`Versículo ${verse.number}`}
-                  className="mt-1"
+                  className="mt-1 shrink-0"
                 />
-                <p className="font-serif text-lg leading-relaxed text-foreground">
+                <p className="min-w-0 break-words font-serif text-base leading-relaxed text-foreground sm:text-lg">
                   <sup className="mr-1.5 font-mono text-xs font-medium text-primary">
                     {verse.number}
                   </sup>

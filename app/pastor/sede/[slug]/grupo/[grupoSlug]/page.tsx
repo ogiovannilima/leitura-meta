@@ -32,7 +32,7 @@ export default async function PastorGrupoPage({ params, searchParams }: PageProp
       : 0;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       <div className="space-y-4">
         <Link
           href={`/pastor/sede/${slug}`}
@@ -42,12 +42,12 @@ export default async function PastorGrupoPage({ params, searchParams }: PageProp
           {sede.nome}
         </Link>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
               Grupo · {sede.nome}
             </p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight">{grupo.nome}</h1>
-            <p className="text-muted-foreground">
+            <h1 className="break-words font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{grupo.nome}</h1>
+            <p className="break-words text-sm text-muted-foreground sm:text-base">
               {plano?.titulo ?? "Sem plano neste mês"} · Média {percentualMedio}% ·{" "}
               {membros.length} membros
             </p>

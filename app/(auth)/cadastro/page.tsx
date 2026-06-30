@@ -103,7 +103,7 @@ export default function CadastroPage() {
   return (
     <Card className="border-border shadow-[var(--shadow-elevated)]">
       <CardHeader>
-        <CardTitle className="font-serif text-2xl">Criar conta</CardTitle>
+        <CardTitle className="font-serif text-xl sm:text-2xl">Criar conta</CardTitle>
       </CardHeader>
       <CardContent>
         <form action={formAction} className="space-y-4">

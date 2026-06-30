@@ -37,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${manrope.variable} ${cormorant.variable} ${jetbrains.variable} min-h-screen antialiased`}
+        className={`${manrope.variable} ${cormorant.variable} ${jetbrains.variable} min-h-screen overflow-x-clip antialiased`}
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>

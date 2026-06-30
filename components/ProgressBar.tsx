@@ -12,7 +12,7 @@ type ProgressBarProps = {
 export function ProgressBar({ percent, completedChapters, totalChapters }: ProgressBarProps) {
   return (
     <div className="space-y-2">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 sm:gap-4">
         <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
           Progresso
         </span>
