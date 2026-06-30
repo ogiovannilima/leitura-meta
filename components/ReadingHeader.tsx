@@ -19,7 +19,7 @@ export function ReadingHeader({
 }: ReadingHeaderProps) {
   return (
     <header className="space-y-8">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span
             className="inline-block h-16 w-16 shrink-0 bg-primary"

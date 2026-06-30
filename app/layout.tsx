@@ -20,8 +20,13 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leitura Mensal",
+  title: "Meta - Leitura",
   description: "Plano de leitura bíblica mensal com acompanhamento de progresso.",
+  icons: {
+    icon: "/logo-meta.svg",
+    shortcut: "/logo-meta.svg",
+    apple: "/logo-meta.svg",
+  },
 };
 
 export default function RootLayout({
