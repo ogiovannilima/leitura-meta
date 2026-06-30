@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 type ChapterReaderProps = {
   planoId: string;
+  userId: string;
   capitulo: CapituloRef;
   progress: ProgressMap;
   onProgressChange: (progress: ProgressMap) => void;
@@ -19,6 +20,7 @@ type ChapterReaderProps = {
 
 function ChapterReaderContent({
   planoId,
+  userId,
   capitulo,
   progress,
   onProgressChange,
@@ -88,6 +90,7 @@ function ChapterReaderContent({
                   capitulo.abbrev,
                   capitulo.capitulo,
                   verseCount,
+                  userId,
                 );
                 onProgressChange(next);
               }}
@@ -146,6 +149,7 @@ function ChapterReaderContent({
                       capitulo.abbrev,
                       capitulo.capitulo,
                       verse.number,
+                      userId,
                     );
                     onProgressChange(next);
                   }}
@@ -169,11 +173,13 @@ function ChapterReaderContent({
 
 export function ChapterReader({
   planoId,
+  userId,
   capitulo,
   progress,
   onProgressChange,
 }: {
   planoId: string;
+  userId: string;
   capitulo: CapituloRef | null;
   progress: ProgressMap;
   onProgressChange: (progress: ProgressMap) => void;
@@ -185,6 +191,7 @@ export function ChapterReader({
       <ChapterReaderContent
         key={`${capitulo.abbrev}-${capitulo.capitulo}`}
         planoId={planoId}
+        userId={userId}
         capitulo={capitulo}
         progress={progress}
         onProgressChange={onProgressChange}

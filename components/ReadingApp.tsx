@@ -11,10 +11,12 @@ import { WeekSection } from "@/components/WeekSection";
 
 type ReadingAppProps = {
   plano: PlanoLeitura;
+  userId?: string;
+  userName?: string;
 };
 
-export function ReadingApp({ plano }: ReadingAppProps) {
-  const { progress, updateProgress, hydrated } = useProgress(plano.id);
+export function ReadingApp({ plano, userId, userName }: ReadingAppProps) {
+  const { progress, updateProgress, hydrated } = useProgress(plano.id, userId);
   const [activeChapter, setActiveChapter] = useState<CapituloRef | null>(null);
   const readerRef = useRef<HTMLElement>(null);
   const cancelScrollRef = useRef<(() => void) | null>(null);
@@ -53,6 +55,7 @@ export function ReadingApp({ plano }: ReadingAppProps) {
         percent={percent}
         completedChapters={completedChapters}
         totalChapters={total}
+        userName={userName}
       />
 
       <section className="space-y-4" aria-label="Semanas de leitura">
@@ -76,6 +79,7 @@ export function ReadingApp({ plano }: ReadingAppProps) {
         >
           <ChapterReader
             planoId={plano.id}
+            userId={userId!}
             capitulo={activeChapter}
             progress={progress}
             onProgressChange={updateProgress}

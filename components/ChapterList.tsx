@@ -42,7 +42,7 @@ export function ChapterList({
             type="button"
             onClick={() => onSelect(cap)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-all duration-200",
+              "inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-all duration-200",
               "hover:border-primary/40 hover:shadow-[var(--shadow)]",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isActive

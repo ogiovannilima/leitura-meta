@@ -47,7 +47,7 @@ export function WeekSection({
         <CollapsibleTrigger asChild>
           <button
             type="button"
-            className="w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
               <div className="space-y-1">

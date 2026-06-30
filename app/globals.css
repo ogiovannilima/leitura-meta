@@ -21,6 +21,7 @@
   --input-border: #d8d6c9;
   --ring: #166534;
   --success: #16a34a;
+  --destructive: #dc2626;
   --shadow: 0 1px 3px rgba(15, 17, 16, 0.06), 0 4px 12px rgba(15, 17, 16, 0.04);
   --shadow-elevated: 0 2px 8px rgba(15, 17, 16, 0.08), 0 8px 24px rgba(15, 17, 16, 0.06);
 }
@@ -46,6 +47,7 @@
   --input-border: #2b332d;
   --ring: #1db954;
   --success: #22c55e;
+  --destructive: #ef4444;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15);
   --shadow-elevated: 0 2px 8px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
 }
@@ -67,6 +69,7 @@
   --color-elevated: var(--elevated);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
   --color-border-strong: var(--border-strong);
   --font-sans: var(--font-manrope);
   --font-serif: var(--font-cormorant);
@@ -94,6 +97,23 @@ body {
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+a[href],
+button:not(:disabled),
+select,
+summary,
+[role="button"]:not([aria-disabled="true"]),
+[role="link"],
+label:has(input),
+label:has([role="checkbox"]),
+label:has([role="radio"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 [data-state="open"] > button .chevron-open {

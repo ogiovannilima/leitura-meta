@@ -1,14 +1,18 @@
 "use client";
 
+import { logoutAction } from "@/app/actions/auth";
 import type { PlanoLeitura } from "@/data/types";
+import { LogoMark } from "@/components/LogoMark";
 import { ProgressBar } from "@/components/ProgressBar";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
 
 type ReadingHeaderProps = {
   plano: PlanoLeitura;
   percent: number;
   completedChapters: number;
   totalChapters: number;
+  userName?: string;
 };
 
 export function ReadingHeader({
@@ -16,31 +20,28 @@ export function ReadingHeader({
   percent,
   completedChapters,
   totalChapters,
+  userName,
 }: ReadingHeaderProps) {
   return (
     <header className="space-y-8">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span
-            className="inline-block h-16 w-16 shrink-0 bg-primary"
-            style={{
-              WebkitMaskImage: "url(/logo-meta.svg)",
-              maskImage: "url(/logo-meta.svg)",
-              WebkitMaskSize: "contain",
-              maskSize: "contain",
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-              WebkitMaskPosition: "center",
-              maskPosition: "center",
-            }}
-            role="img"
-            aria-label="Meta"
-          />
+          <LogoMark />
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Leitura bíblica
           </span>
         </div>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          {userName && (
+            <span className="hidden text-sm text-muted-foreground sm:inline">{userName}</span>
+          )}
+          <ThemeToggle />
+          <form action={logoutAction}>
+            <Button type="submit" variant="secondary" size="sm">
+              Sair
+            </Button>
+          </form>
+        </div>
       </div>
 
       <div>
