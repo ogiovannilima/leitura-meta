@@ -1,0 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import type { CapituloRef, PlanoLeitura } from "@/data/types";
+import { useProgress } from "@/hooks/useProgress";
+import { countCompletedChapters, getCompletionPercent } from "@/lib/plan-utils";
+import { ChapterReader } from "@/components/ChapterReader";
+import { ReadingHeader } from "@/components/ReadingHeader";
+import { WeekSection } from "@/components/WeekSection";
+
+type ReadingAppProps = {
+  plano: PlanoLeitura;
+};
+
+export function ReadingApp({ plano }: ReadingAppProps) {
+  const { progress, updateProgress, hydrated } = useProgress(plano.id);
+  const [activeChapter, setActiveChapter] = useState<CapituloRef | null>(null);
+
+  const percent = hydrated ? getCompletionPercent(plano, progress) : 0;
+  const { completed, total } = countCompletedChapters(plano, progress);
+  const completedChapters = hydrated ? completed : 0;
+
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-10 px-5 py-10 sm:px-8 sm:py-14">
+      <ReadingHeader
+        plano={plano}
+        percent={percent}
+        completedChapters={completedChapters}
+        totalChapters={total}
+      />
+
+      <section className="space-y-4" aria-label="Semanas de leitura">
+        {plano.semanas.map((semana, index) => (
+          <WeekSection
+            key={semana.numero}
+            semana={semana}
+            progress={progress}
+            activeChapter={activeChapter}
+            onSelectChapter={setActiveChapter}
+            defaultOpen={index === 0}
+          />
+        ))}
+      </section>
+
+      {activeChapter && (
+        <section aria-label="Leitura do capítulo">
+          <ChapterReader
+            planoId={plano.id}
+            capitulo={activeChapter}
+            progress={progress}
+            onProgressChange={updateProgress}
+          />
+        </section>
+      )}
+    </div>
+  );
+}

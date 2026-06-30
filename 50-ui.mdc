@@ -1,0 +1,354 @@
+---
+description: Premium SaaS UI System — sophisticated, modern, high-conversion design language
+globs: **/*.tsx,components/**/*,src/components/**/*
+alwaysApply: false
+---
+
+# Design Philosophy
+
+Build interfaces with **premium SaaS quality**, not generic CRUD screens.
+
+UI should feel:
+
+- Sophisticated
+- Modern
+- High-end
+- Minimal but not empty
+- Dense where useful, spacious where needed
+- Product-focused
+- Visually impressive without excess
+
+Avoid “basic Tailwind SaaS” aesthetics.
+
+Reference visual quality from:
+
+- Stripe
+- Linear
+- Vercel
+- Raycast
+- Arc Browser
+- Notion Calendar
+- Resend
+- Apple dashboards
+
+Do **not** copy literally — use as quality reference.
+
+---
+
+# Core Visual Language
+
+## Visual Tone
+
+- Clean, premium, elegant
+- Strong hierarchy
+- Rich depth through layers
+- Sophisticated spacing rhythm
+- Subtle visual drama
+
+Avoid:
+
+- Flat generic cards
+- Excessive empty whitespace
+- Bootstrap-looking layouts
+- CRUD-style admin screens
+- Default Tailwind component look
+
+---
+
+# Layout System
+
+## Structure
+
+- 12-column responsive grid
+- Max width 1280–1440px
+- Generous horizontal breathing room
+- Strong vertical rhythm
+- Content should feel “editorial”, not boxed
+
+## Composition
+
+Prefer layouts with:
+
+- Alternating density
+- Mixed card sizes
+- Hero + supporting surfaces
+- Sidebar balance
+- Nested visual hierarchy
+
+Avoid repetitive:
+
+- identical cards in simple grids
+- same spacing everywhere
+- visually flat sections
+
+---
+
+# Surface Design
+
+Create layered surfaces:
+
+1. Base background
+2. Elevated cards
+3. Accent surfaces
+4. Floating interactive elements
+
+Use:
+
+- subtle borders
+- soft shadows
+- layered opacity
+- background tinting
+- occasional blur
+- gradient accents very sparingly
+
+Cards should not feel “white box on gray background”.
+
+---
+
+# Typography
+
+Typography is a primary design tool.
+
+Rules:
+
+- Strong contrast between headline and body
+- Larger hero headings
+- Tight heading tracking
+- Comfortable body reading width
+- Clear information hierarchy
+
+Recommended:
+
+- Heading weight: semibold/bold
+- Large titles where appropriate
+- Muted support text
+- Small uppercase labels for sections/meta
+
+Avoid:
+
+- all text same visual weight
+- oversized muted descriptions
+- weak hierarchy
+
+---
+
+# Color System
+
+Do not rely only on “one blue primary”.
+
+Use:
+
+- Primary brand accent
+- Accent variants
+- Warm/cool neutrals
+- Surface tinting
+- Semantic colors with elegance
+
+Allowed:
+
+- subtle gradients
+- accent glows
+- tinted surfaces
+
+Avoid:
+
+- rainbow UI
+- oversaturated colors
+- flat monochrome everywhere
+
+---
+
+# Motion
+
+Motion should add premium feel.
+
+Use:
+
+- 150–300ms transitions
+- hover elevation
+- fade/slide micro-interactions
+- animated state transitions
+- subtle scale changes
+- skeleton loading
+
+Prefer:
+
+- Framer Motion where meaningful
+
+Avoid:
+
+- flashy animation
+- bounce everywhere
+- motion without purpose
+
+---
+
+# Buttons
+
+Buttons should feel tactile.
+
+Rules:
+
+Primary buttons:
+
+- clear prominence
+- strong contrast
+- subtle hover shift
+- premium density
+
+Secondary buttons:
+
+- lower emphasis but still designed
+
+Icon buttons:
+
+- balanced padding
+- hover surfaces
+
+Avoid default shadcn appearance without refinement.
+
+---
+
+# Forms
+
+Forms should feel product-grade.
+
+Use:
+
+- clear grouping
+- spacing rhythm
+- strong focus states
+- helper text
+- inline validation
+- smart width constraints
+
+Inputs should feel intentional, not generic.
+
+---
+
+# Tables / Data UI
+
+Tables must feel modern SaaS.
+
+Use:
+
+- comfortable row density
+- sticky headers when useful
+- hover feedback
+- meaningful empty states
+- row actions revealed elegantly
+- zebra tint only if beneficial
+
+Avoid:
+
+- spreadsheet ugliness
+- cramped enterprise tables
+
+---
+
+# Dashboards
+
+Dashboard screens should include:
+
+- hierarchy of importance
+- KPI prominence
+- mixed visual card sizes
+- charts with breathing room
+- quick action areas
+- visual anchors
+
+Avoid:
+
+- equal-size cards everywhere
+- “4 boxes in a row” syndrome
+
+---
+
+# Cards
+
+Cards should vary intentionally.
+
+Allowed:
+
+- feature cards
+- metric cards
+- interactive cards
+- nested cards
+- hero cards
+
+Rules:
+
+- use visual hierarchy inside card
+- avoid identical padding everywhere
+- allow accent areas
+
+Cards should feel designed, not generated.
+
+---
+
+# Empty / Loading / Error States
+
+Never leave blank states.
+
+Include:
+
+- empty states with guidance
+- skeleton loading
+- retry/error feedback
+- graceful transitions
+
+States should feel part of the product.
+
+---
+
+# Accessibility
+
+Always maintain:
+
+- WCAG-friendly contrast
+- keyboard navigation
+- focus-visible states
+- aria labels
+- form labels
+- semantic HTML
+
+Accessibility must not reduce aesthetics.
+
+---
+
+# Implementation Stack
+
+Use:
+
+- TailwindCSS
+- shadcn/ui primitives
+- lucide-react
+- Framer Motion when useful
+
+Enhance primitives visually — never ship raw defaults.
+
+---
+
+# Cursor-Specific Generation Rules
+
+When generating UI:
+
+- Design like a premium startup product
+- Avoid generic SaaS boilerplate
+- Add hierarchy before adding decoration
+- Use visual contrast through size, spacing, surface and typography
+- Prefer asymmetry when it improves design
+- Make interfaces feel “designed”, not “assembled”
+
+Every screen should have:
+
+- one clear focal point
+- one secondary support area
+- intentional spacing rhythm
+- premium interactions
+
+Ask:
+
+“Would this look at home in Linear, Stripe, Vercel, Arc?”
+
+If not, refine before output.

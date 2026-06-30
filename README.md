@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Leitura Mensal
 
-## Getting Started
+Landing page para plano de leitura bíblica mensal. O texto é carregado via [ABibliaDigital](https://www.abibliadigital.com.br/) (NVI) e o progresso fica salvo no navegador (`localStorage`).
 
-First, run the development server:
+## Desenvolvimento
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Atualizar a leitura do mês
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edite [`data/planos.ts`](data/planos.ts) e adicione uma nova entrada:
 
-## Learn More
+```typescript
+"2025-08": {
+  id: "2025-08",
+  titulo: "Leitura de Agosto",
+  semanas: [ /* ... */ ],
+},
+```
 
-To learn more about Next.js, take a look at the following resources:
+A página usa o plano do mês atual (`YYYY-MM`). Se não existir, exibe o plano mais recente cadastrado.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Abreviações dos livros
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Consulte a API: `GET https://www.abibliadigital.com.br/api/books`
 
-## Deploy on Vercel
+Exemplos: `gn`, `sl`, `mt`, `jo`, `rm`, `1tm`, `2tm`, `fm`, `tt`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy na Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Faça push para o GitHub
+2. Importe o repositório na [Vercel](https://vercel.com)
+3. (Opcional) Configure `BIBLE_API_TOKEN` nas variáveis de ambiente
+
+## Variáveis de ambiente
+
+| Variável | Obrigatória | Descrição |
+|----------|-------------|-----------|
+| `BIBLE_API_TOKEN` | Não | Token da ABibliaDigital para requisições ilimitadas |
+
+## Stack
+
+- Next.js 16 + TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- ABibliaDigital API (NVI)

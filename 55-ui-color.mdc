@@ -1,0 +1,411 @@
+---
+alwaysApply: true
+---
+
+**Cores dominantes da marca:**
+
+- Verde institucional
+- Bege quente / off-white
+- Preto quase carvão
+- Cinzas neutros
+- Um verde mais escuro de apoio
+
+---
+
+# Paleta base extraída
+
+## Core Brand
+
+| Nome               | Hex       | Uso                        |
+| ------------------ | --------- | -------------------------- |
+| **Meta Green**     | `#166534` | primária / CTA / brand     |
+| **Deep Green**     | `#2D5E3F` | hover / secundária / depth |
+| **Warm Beige**     | `#F1EFDE` | background light           |
+| **Off White**      | `#FAFAF5` | surfaces claras            |
+| **Charcoal Black** | `#0F1110` | background dark            |
+| **Soft Gray**      | `#6B6F72` | texto secundário           |
+| **Light Gray**     | `#E7E7E2` | borders / cards            |
+
+---
+
+# Minha leitura de design
+
+Sua marca não pede UI “tech azulzona”. Ela pede algo mais:
+
+- elegante
+- premium
+- institucional
+- sofisticado
+- moderno sem parecer startup clichê
+- contrastes fortes
+- sensação de “confiança / estrutura”
+
+Eu seguiria uma linguagem parecida com:
+
+**Notion + Linear + Apple + um toque institucional**
+
+---
+
+# LIGHT MODE
+
+Esse deve ser seu modo principal baseado no certificado.
+
+## Fundo principal
+
+```txt
+Background: #F1EFDE
+```
+
+Isso é melhor que branco puro. Dá mais sofisticação.
+
+---
+
+## Surface / Cards
+
+```txt
+Card: #FAFAF5
+Elevated card: #FFFFFF
+Subtle surface: #EAE7D8
+```
+
+Regra:
+
+- fundo = bege
+- cards = mais claros
+- hover = bege levemente escurecido
+
+---
+
+## Tipografia
+
+### Texto principal
+
+```txt
+#1A1A1A
+```
+
+Não usar preto absoluto no light mode.
+
+---
+
+### Texto secundário
+
+```txt
+#6B6F72
+```
+
+---
+
+### Texto muted
+
+```txt
+#8A8F91
+```
+
+---
+
+# BOTÕES
+
+## Primário
+
+```txt
+Background: #166534
+Text: #FFFFFF
+Hover: #14532D
+Active: #0F3E21
+```
+
+Esse verde fica muito elegante.
+
+---
+
+## Secundário
+
+```txt
+Background: transparent
+Border: #166534
+Text: #166534
+Hover BG: rgba(22,101,52,0.08)
+```
+
+---
+
+## Ghost
+
+```txt
+Text: #1A1A1A
+Hover BG: rgba(0,0,0,0.04)
+```
+
+---
+
+# Inputs
+
+```txt
+BG: #FFFFFF
+Border: #D8D6C9
+Text: #1A1A1A
+Placeholder: #8A8F91
+Focus border: #166534
+Focus ring: rgba(22,101,52,0.15)
+```
+
+---
+
+# Borders
+
+Em vez de cinza padrão:
+
+```txt
+Subtle border: #DCD8C7
+Strong border: #CFCBB8
+```
+
+Isso mantém a identidade.
+
+---
+
+---
+
+# DARK MODE (esse vai ficar bonito)
+
+Aqui é onde dá pra fazer algo premium.
+
+Você falou de usar o preto da logo — concordo.
+
+## Fundo principal
+
+```txt
+Background: #0F1110
+```
+
+Preto carvão, não preto puro.
+
+Muito melhor que `#000`.
+
+---
+
+## Surface
+
+```txt
+Card: #181C1A
+Elevated: #202522
+Subtle layer: #131715
+```
+
+Isso cria depth.
+
+---
+
+## Tipografia
+
+### Texto principal
+
+```txt
+#EDEDE8
+```
+
+Evite branco puro.
+
+---
+
+### Texto secundário
+
+```txt
+#A2A7A1
+```
+
+---
+
+### Muted
+
+```txt
+#7D847E
+```
+
+---
+
+# Botão primário
+
+Aqui o verde precisa abrir um pouco.
+
+```txt
+Background: #1DB954
+Text: #FFFFFF
+Hover: #22C55E
+Active: #16A34A
+```
+
+Se usar o verde escuro original no dark, ele “morre”.
+
+---
+
+# Botão secundário
+
+```txt
+Border: #2F6D46
+Text: #D8E7DB
+Hover BG: rgba(29,185,84,0.08)
+```
+
+---
+
+# Inputs dark
+
+```txt
+BG: #181C1A
+Border: #2B332D
+Text: #EDEDE8
+Placeholder: #7D847E
+Focus: #1DB954
+```
+
+---
+
+# Semantic Colors
+
+## Success
+
+```txt
+Light: #16A34A
+Dark: #22C55E
+```
+
+---
+
+## Warning
+
+```txt
+#F59E0B
+```
+
+---
+
+## Error
+
+```txt
+#EF4444
+```
+
+---
+
+## Info
+
+```txt
+#3B82F6
+```
+
+---
+
+# Meu conselho de UX / design
+
+## 1. Não use branco puro no light mode
+
+ERRADO:
+
+```txt
+bg-white
+```
+
+MELHOR:
+
+```txt
+bg-[#F1EFDE]
+```
+
+ou cards em branco sobre esse fundo.
+
+Isso já sobe muito a sofisticação.
+
+---
+
+## 2. Não use preto puro em dark
+
+ERRADO:
+
+```txt
+bg-black
+```
+
+MELHOR:
+
+```txt
+#0F1110
+```
+
+Mais premium.
+
+---
+
+## 3. Use verde só como “energia”
+
+Não faça tudo verde.
+
+Use em:
+
+- CTA
+- links
+- highlights
+- active states
+- badges
+
+---
+
+## 4. Para cards em dark
+
+Use:
+
+```txt
+bg-[#181C1A]
+border-[#2B332D]
+```
+
+fica muito Linear-like.
+
+---
+
+# Tokens prontos (ideal pro Tailwind / shadcn)
+
+```json
+{
+  "light": {
+    "background": "#F1EFDE",
+    "foreground": "#1A1A1A",
+    "card": "#FAFAF5",
+    "cardForeground": "#1A1A1A",
+    "popover": "#FFFFFF",
+    "primary": "#166534",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#EAE7D8",
+    "secondaryForeground": "#1A1A1A",
+    "muted": "#8A8F91",
+    "accent": "#2D5E3F",
+    "border": "#DCD8C7",
+    "input": "#FFFFFF",
+    "ring": "#166534"
+  },
+  "dark": {
+    "background": "#0F1110",
+    "foreground": "#EDEDE8",
+    "card": "#181C1A",
+    "cardForeground": "#EDEDE8",
+    "popover": "#202522",
+    "primary": "#1DB954",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#1F2A22",
+    "secondaryForeground": "#EDEDE8",
+    "muted": "#7D847E",
+    "accent": "#2F6D46",
+    "border": "#2B332D",
+    "input": "#181C1A",
+    "ring": "#1DB954"
+  }
+}
+```
+
+---
+
+Fonts:
+Cormorant Garamond
+Manrope
+JetBrains Mono

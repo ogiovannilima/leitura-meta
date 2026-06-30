@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f1efde;
+  --foreground: #1a1a1a;
+  --card: #fafaf5;
+  --card-foreground: #1a1a1a;
+  --elevated: #ffffff;
+  --popover: #ffffff;
+  --primary: #166534;
+  --primary-foreground: #ffffff;
+  --primary-hover: #14532d;
+  --secondary: #eae7d8;
+  --secondary-foreground: #1a1a1a;
+  --muted: #8a8f91;
+  --muted-foreground: #6b6f72;
+  --accent: #2d5e3f;
+  --border: #dcd8c7;
+  --border-strong: #cfcbb8;
+  --input: #ffffff;
+  --input-border: #d8d6c9;
+  --ring: #166534;
+  --success: #16a34a;
+  --shadow: 0 1px 3px rgba(15, 17, 16, 0.06), 0 4px 12px rgba(15, 17, 16, 0.04);
+  --shadow-elevated: 0 2px 8px rgba(15, 17, 16, 0.08), 0 8px 24px rgba(15, 17, 16, 0.06);
+}
+
+.dark {
+  --background: #0f1110;
+  --foreground: #edede8;
+  --card: #181c1a;
+  --card-foreground: #edede8;
+  --elevated: #202522;
+  --popover: #202522;
+  --primary: #1db954;
+  --primary-foreground: #ffffff;
+  --primary-hover: #22c55e;
+  --secondary: #1f2a22;
+  --secondary-foreground: #edede8;
+  --muted: #7d847e;
+  --muted-foreground: #a2a7a1;
+  --accent: #2f6d46;
+  --border: #2b332d;
+  --border-strong: #3a423c;
+  --input: #181c1a;
+  --input-border: #2b332d;
+  --ring: #1db954;
+  --success: #22c55e;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-elevated: 0 2px 8px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-elevated: var(--elevated);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-cormorant);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains), monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+[data-state="open"] > button .chevron-open {
+  transform: rotate(180deg);
 }
