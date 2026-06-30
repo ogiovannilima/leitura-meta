@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CapituloRef, PlanoLeitura } from "@/data/types";
 import { useProgress } from "@/hooks/useProgress";
 import { countCompletedChapters, getCompletionPercent } from "@/lib/plan-utils";
+import { smoothScrollToElement } from "@/lib/smooth-scroll";
 import { ChapterReader } from "@/components/ChapterReader";
 import { ReadingHeader } from "@/components/ReadingHeader";
 import { WeekSection } from "@/components/WeekSection";
@@ -15,6 +16,31 @@ type ReadingAppProps = {
 export function ReadingApp({ plano }: ReadingAppProps) {
   const { progress, updateProgress, hydrated } = useProgress(plano.id);
   const [activeChapter, setActiveChapter] = useState<CapituloRef | null>(null);
+  const readerRef = useRef<HTMLElement>(null);
+  const cancelScrollRef = useRef<(() => void) | null>(null);
+
+  const handleSelectChapter = useCallback((capitulo: CapituloRef) => {
+    setActiveChapter(capitulo);
+  }, []);
+
+  useEffect(() => {
+    if (!activeChapter || !readerRef.current) return;
+
+    cancelScrollRef.current?.();
+
+    const frameId = requestAnimationFrame(() => {
+      if (!readerRef.current) return;
+      cancelScrollRef.current = smoothScrollToElement(readerRef.current, {
+        offset: 24,
+        duration: 900,
+      }) ?? null;
+    });
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      cancelScrollRef.current?.();
+    };
+  }, [activeChapter]);
 
   const percent = hydrated ? getCompletionPercent(plano, progress) : 0;
   const { completed, total } = countCompletedChapters(plano, progress);
@@ -36,14 +62,18 @@ export function ReadingApp({ plano }: ReadingAppProps) {
             semana={semana}
             progress={progress}
             activeChapter={activeChapter}
-            onSelectChapter={setActiveChapter}
+            onSelectChapter={handleSelectChapter}
             defaultOpen={index === 0}
           />
         ))}
       </section>
 
       {activeChapter && (
-        <section aria-label="Leitura do capítulo">
+        <section
+          ref={readerRef}
+          aria-label="Leitura do capítulo"
+          className="scroll-mt-6"
+        >
           <ChapterReader
             planoId={plano.id}
             capitulo={activeChapter}
